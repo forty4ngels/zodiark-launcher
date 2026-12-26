@@ -2,7 +2,7 @@
 
 Answers to the problems Zodiark Launcher users run into most often, with what causes each one and how to fix it. For a one-line list of the most common error messages, see [Troubleshooting](../README.md#troubleshooting) in the README.
 
-The Zodiark Launcher was called Calamity Launcher up to version 1.1.1. This guide describes version 1.2.1 of 24 December 2026, the newest version on the [Releases page](https://github.com/forty4ngels/zodiark-launcher/releases/latest). In 1.1.1 the names below read `CalamityLauncher` instead of `ZodiarkLauncher`; everything else is the same. What is marked "since 1.1.1" is not in 1.1.0 or older versions.
+The Zodiark Launcher was called Calamity Launcher up to version 1.1.1. This guide describes version 1.2.1 of 24 December 2026, the newest version on the [Releases page](https://github.com/forty4ngels/zodiark-launcher/releases/latest). In 1.1.1 the names below read `CalamityLauncher` instead of `ZodiarkLauncher`, and what is marked "since 1.2.1" is not in it. What is marked "since 1.1.1" is not in 1.1.0 or older versions.
 
 > [!NOTE]
 > **In short:** most problems are a game folder the launcher can't find, patch files that are incomplete, a server that is not reachable from your PC, or a PC with many CPU cores. Each has a fix below. None of them damage your game: the launcher checks first and changes nothing when something is wrong.
@@ -84,7 +84,7 @@ To check the limit is working, open Task Manager while the game runs, go to **De
 
 **What to do (server owner):**
 
-1. Put the address outside players use to reach the server after `public_address=` in the Lobby Server's `lobby_config.ini`. That is the public IP for players over the internet, or the Tailscale or ZeroTier address for a private network.
+1. Put the address outside players use to reach the server after `public_address=` in the Lobby Server's `lobby_config.ini`. That is the public IP for players over the internet. Players on your local network or on a private network such as Tailscale or ZeroTier usually don't need it: they are sent the address they reached the Lobby Server on.
 2. Set it in the copy in the server's `Data` folder, not only in the copy next to the Lobby Server program. A **Rebuild** in Visual Studio, or any build after the `Data` file has changed, copies the `Data` file over the other one, so a value set only there gets lost.
 3. Restart the Lobby Server.
 
