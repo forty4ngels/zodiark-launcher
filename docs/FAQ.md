@@ -125,7 +125,7 @@ Other PCs will show other numbers. We haven't measured Nvidia cards.
 
 **Why:** the 1.23b client is a 32-bit program, and Windows gives it at most 2 GB of memory, however much your PC has. It isn't a fault of the launcher or the server.
 
-**Is it a problem?** Not so far. In our tests the game used between 1.2 and 1.5 GB, also with raised graphics settings and after visiting many areas, and we haven't seen a crash caused by it. Don't go by the memory figure in Task Manager: it can be much lower than what counts towards the limit, because it leaves out what the game has set aside but isn't using at the moment.
+**Is it a problem?** Not so far. In our tests, with raised graphics settings, the game used 1.2 to 1.3 GB outside and about 1.6 GB in a city, and we haven't seen a crash caused by it. Don't go by the memory figure in Task Manager: it can be much lower than what counts towards the limit, because it leaves out what the game has set aside but isn't using at the moment.
 
 **What to do** if you suspect it: restart the game now and then during long sessions, and lower the graphics settings in `ffxivconfig.exe`.
 
