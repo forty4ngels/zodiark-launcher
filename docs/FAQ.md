@@ -5,7 +5,7 @@ Answers to the problems Zodiark Launcher users run into most often, with what ca
 The Zodiark Launcher was called Calamity Launcher up to version 1.1.1. This guide describes version 1.2.1 of 24 December 2026, the newest version on the [Releases page](https://github.com/forty4ngels/zodiark-launcher/releases/latest). In 1.1.1 the names below read `CalamityLauncher` instead of `ZodiarkLauncher`, and what is marked "since 1.2.1" is not in it. What is marked "since 1.1.1" is not in 1.1.0 or older versions.
 
 > [!NOTE]
-> **In short:** most problems are a game folder the launcher can't find, patch files that are incomplete, a server that is not reachable from your PC, or a PC with many CPU cores. Each has a fix below. None of them damage your game: the launcher checks first and changes nothing when something is wrong.
+> **In short:** most problems are a game folder the launcher can't find, patch files that are incomplete, a server that is not reachable from your PC, a PC with many CPU cores, or recording software running in the background. Each has a fix below. None of them damage your game: the launcher checks first and changes nothing when something is wrong.
 
 ## Contents
 
@@ -14,6 +14,8 @@ The Zodiark Launcher was called Calamity Launcher up to version 1.1.1. This guid
 - [The launcher warns about an unencrypted login page](#the-launcher-warns-about-an-unencrypted-login-page)
 - [The game closes right after I log in](#the-game-closes-right-after-i-log-in)
 - [Error 30002 when I choose a character](#error-30002-when-i-choose-a-character)
+- [The game keeps my graphics card very busy or doesn't run smoothly](#the-game-keeps-my-graphics-card-very-busy-or-doesnt-run-smoothly)
+- [The game can only use 2 GB of memory](#the-game-can-only-use-2-gb-of-memory)
 - [Which ports and firewall rules are needed?](#which-ports-and-firewall-rules-are-needed)
 - [Other questions](#other-questions)
 
@@ -89,6 +91,45 @@ To check the limit is working, open Task Manager while the game runs, go to **De
 3. Restart the Lobby Server.
 
 Players don't change anything in the launcher. Their **Server address** stays the address they were given. For the Zodiark Server, whose repository is private for now, its setup guide covers this in the section "Letting someone else connect".
+
+## The game keeps my graphics card very busy or doesn't run smoothly
+
+**What you see:** the graphics card runs at or near 100%, gets hot or loud, or the game stutters, although the game is from 2010.
+
+**Why:** usually two things together.
+
+- **Recording software in the background.** AMD's and Nvidia's **Instant Replay** record your screen all the time, so that you can save the last few minutes. They can be on without you noticing.
+- **High graphics settings in the game's configuration tool,** `ffxivconfig.exe`. At a high resolution they cost a lot, even on a fast card.
+
+We measured this on one PC with a fast AMD card, at 2560 x 1440 with raised settings and 60 frames per second:
+
+| | Instant Replay and desktop recording on | Both off |
+|---|---|---|
+| Load on the graphics card | 97 to 100% | about 74% on average |
+| Frames that came late | up to a quarter | none |
+
+Other PCs will show other numbers. We haven't measured Nvidia cards.
+
+**What to do,** in this order:
+
+1. **Turn off background recording.** In AMD's software, switch off **Instant Replay** and **desktop recording**. In Nvidia's software, switch off **Instant Replay**. Check other programs that record or share the screen too, such as OBS, Discord or the Xbox Game Bar. You can still start a recording by hand when you want one.
+2. **Check the game's own frame limit.** The settings window inside the game has a **Frame Rate Limit**. 60 is a good value; 30 more than halved the game's own load in our test. The launcher needs no limiter of its own.
+3. **Lower the graphics settings** in `ffxivconfig.exe`, one at a time, and restart the game after each change. We suggest multisampling first, then ambient occlusion, then depth of field. We haven't measured these one by one.
+
+> [!TIP]
+> On a 144 or 165 Hz monitor, 60 frames per second can look uneven, because 60 doesn't divide evenly into 144 or 165. Setting the monitor to 120 Hz may help.
+
+## The game can only use 2 GB of memory
+
+**What you see:** usually nothing. If the game ever ran out, we would expect it to close or freeze, or textures to go missing, most likely after a long session or with high graphics settings.
+
+**Why:** the 1.23b client is a 32-bit program, and Windows gives it at most 2 GB of memory, however much your PC has. It isn't a fault of the launcher or the server.
+
+**Is it a problem?** Not so far. In our tests the game used between 1.2 and 1.5 GB, also with raised graphics settings and after visiting many areas, and we haven't seen a crash caused by it. Don't go by the memory figure in Task Manager: it can be much lower than what counts towards the limit, because it leaves out what the game has set aside but isn't using at the moment.
+
+**What to do** if you suspect it: restart the game now and then during long sessions, and lower the graphics settings in `ffxivconfig.exe`.
+
+**Can the limit be raised?** In theory to 4 GB, by changing the game's program file. We haven't tested that, so we don't recommend it, and the launcher doesn't do it.
 
 ## Which ports and firewall rules are needed?
 

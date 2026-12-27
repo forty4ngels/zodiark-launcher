@@ -150,7 +150,7 @@ Starting the game changes nothing on disk. Game files are only ever changed by t
 
 ## Troubleshooting
 
-For the causes and step-by-step fixes of the most common problems (game folder not found, patch sizes, the unencrypted-login question, the game closing after login, error 30002, ports and firewall), see [Troubleshooting and FAQ](docs/FAQ.md).
+For the causes and step-by-step fixes of the most common problems (game folder not found, patch sizes, the unencrypted-login question, the game closing after login, error 30002, a very busy graphics card, the game's 2 GB memory limit, ports and firewall), see [Troubleshooting and FAQ](docs/FAQ.md).
 
 | What you see | What to do |
 |---|---|
@@ -173,6 +173,7 @@ For the causes and step-by-step fixes of the most common problems (game folder n
 | "Windows wants administrator rights" | Right-click the launcher and choose **Run as administrator**. |
 | The game starts, then says the lobby cannot be reached | The server's Lobby Server is not running or port 54994 is blocked. |
 | The game closes right after the login button | Tick the CPU core limit (see above). On a PC with 32 or more logical cores the limit only holds from 1.1.1 on, so update the launcher if yours is older ([more](docs/FAQ.md#the-game-closes-right-after-i-log-in)). |
+| The graphics card runs at 100%, or the game stutters | Turn off background recording such as AMD's or Nvidia's **Instant Replay**, then check **Frame Rate Limit** in the game's own settings ([more](docs/FAQ.md#the-game-keeps-my-graphics-card-very-busy-or-doesnt-run-smoothly)). |
 | Error 30002 when you choose a character | A server setting: the server owner sets `public_address` in the Lobby Server's config ([more](docs/FAQ.md#error-30002-when-i-choose-a-character)). |
 | You reach character select, pick a character, and nothing more happens | The World Server is not running or port 54992 is blocked. On a Meteor server without the `public_address` setting, its `servers` table may point at an address your PC cannot reach (see the server's setup guide). |
 
@@ -262,6 +263,7 @@ The whole launcher was audited in four parts, with a second check of every findi
 - **Plain HTTP login.** The bundled Meteor login pages are HTTP unless the server owner puts them behind HTTPS (see [Security notes](#security-notes)).
 - **A login page that accepts only TLS 1.3 cannot be reached** (tried on Windows 10). TLS 1.2 works, and nearly every web server offers it.
 - **Only the 1.23b `ffxivgame.exe` is accepted for Play.** Any other build is refused before anything is changed; update the game first.
+- **The game can use at most 2 GB of memory,** because it is a 32-bit program. That has been enough in our tests, also with raised graphics settings ([more](docs/FAQ.md#the-game-can-only-use-2-gb-of-memory)).
 - **A CPU core limit applied from outside the launcher** (Task Manager or another tool, after the game has started) can still crash now and then, because the client counts the cores early. Use the launcher's box.
 
 ## License
